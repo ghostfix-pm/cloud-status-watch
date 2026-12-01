@@ -176,7 +176,7 @@
   "incident_id": null,
   "status": "Available",
   "title": "",
-  "updated": "2026-11-30T23:50:00+00:00",
+  "updated": "2026-12-01T00:00:00+00:00",
   "via": "JSON"
  },
  "ms_consumer": {
@@ -406,7 +406,7 @@
   },
   "IT1566430": {
    "s": "serviceDegradation",
-   "u": "2026-11-30T22:50:00+00:00"
+   "u": "2026-11-30T23:18:40+00:00"
   },
   "MO1457843": {
    "s": "serviceDegradation",
