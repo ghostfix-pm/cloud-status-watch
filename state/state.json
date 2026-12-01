@@ -175,9 +175,9 @@
   "active": false,
   "incident_id": null,
   "status": "Available",
-  "title": "",
-  "updated": "2026-12-01T18:50:01+00:00",
-  "via": "JSON"
+  "title": "Microsoft Admin Center",
+  "updated": "2026-12-01T19:00:01+00:00",
+  "via": "RSS"
  },
  "ms_consumer": {
   "Microsoft 365 (Consumer)": "Operational",
@@ -259,10 +259,6 @@
   "CW1507178": {
    "s": "postIncidentReviewPublished",
    "u": "2026-10-22T13:19:08+00:00"
-  },
-  "CW1517097": {
-   "s": "serviceRestored",
-   "u": "2026-10-21T04:51:15+00:00"
   },
   "CW1523046": {
    "s": "serviceRestored",
@@ -407,6 +403,10 @@
   "IT1566430": {
    "s": "serviceDegradation",
    "u": "2026-11-30T23:18:40+00:00"
+  },
+  "IT1575659": {
+   "s": "investigating",
+   "u": "2026-12-01T18:41:09+00:00"
   },
   "MO1457843": {
    "s": "serviceDegradation",
