@@ -73,11 +73,6 @@
    "pub": "2026-11-13T15:38:49+00:00",
    "title": "Elevated errors on claude.ai, the Claude API, and Claude Code"
   },
-  "https://status.claude.com/incidents/3cqf3pmlnr96": {
-   "label": "Resolved",
-   "pub": "2026-10-24T00:37:17+00:00",
-   "title": "Elevated errors for Claude Opus 5.5"
-  },
   "https://status.claude.com/incidents/3vbyqgnswwxq": {
    "label": "Resolved",
    "pub": "2026-11-30T20:45:25+00:00",
@@ -112,6 +107,11 @@
    "label": "Resolved",
    "pub": "2026-11-24T17:50:42+00:00",
    "title": "Elevated errors for Claude Haiku 5.5"
+  },
+  "https://status.claude.com/incidents/fm226sc92blq": {
+   "label": "Investigating",
+   "pub": "2026-12-02T03:56:57+00:00",
+   "title": "Degraded performance on claude.ai and platform.claude.com"
   },
   "https://status.claude.com/incidents/kw2lxj1th04c": {
    "label": "Resolved",
@@ -175,9 +175,9 @@
   "active": false,
   "incident_id": null,
   "status": "Available",
-  "title": "Microsoft Admin Center",
-  "updated": "2026-12-02T03:50:01+00:00",
-  "via": "RSS"
+  "title": "",
+  "updated": "2026-12-02T04:00:00+00:00",
+  "via": "JSON"
  },
  "ms_consumer": {
   "Microsoft 365 (Consumer)": "Operational",
