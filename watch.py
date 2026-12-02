@@ -530,6 +530,30 @@ def source_label(name):
 REMARK_KEYS = [*SOURCES, "ms_crosscheck", "ms_stale", "consumer_stale"]
 
 
+def print_status(state_path, now=None):
+    """พิมพ์สรุปจาก state.json โดยไม่เรียกเว็บ ไม่ส่ง Discord และไม่แก้ไฟล์ — คืน exit code"""
+    now = now or datetime.now(timezone.utc)
+    if not state_path.exists():
+        print(f"ไม่พบไฟล์ state: {state_path}")
+        return 1
+    state, problem = load_state(state_path)
+    if problem:
+        print(f"{problem} ({state_path})")
+        return 1
+    last = state.get("last_run") or {}
+    at = parse_dt(last.get("at"))
+    if at:
+        print(f"รอบล่าสุด: {fmt_ict(at)} — {max(0, int((now - at).total_seconds() // 60))} นาทีที่แล้ว")
+    else:
+        print("รอบล่าสุด: ไม่มีข้อมูล (state จากเวอร์ชันก่อนหน้า หรือยังไม่เคยรันสำเร็จ)")
+    for name, value in (last.get("readings") or {}).items():
+        print(f"• {name}: {value}")
+    for name, info in (state.get("health") or {}).items():
+        if info.get("alerted"):
+            print(f"⚠️ Remark ที่เปิดอยู่ — {source_label(name)}: {PROBLEM_TEXT.get(info.get('code'), info.get('code'))}")
+    return 0
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -539,6 +563,8 @@ def main():
     ap.add_argument("--log-dir", default="logs")
     ap.add_argument("--now", help="กำหนดเวลาปัจจุบัน (ISO 8601) สำหรับทดสอบ")
     ap.add_argument("--save", action="store_true", help="ใช้คู่กับ --dry-run เพื่อบันทึก state/log ด้วย")
+    ap.add_argument("--status", action="store_true",
+                    help="พิมพ์สถานะล่าสุดจาก state.json แล้วจบ (ไม่เรียกเว็บ ไม่ส่ง Discord)")
     args = ap.parse_args()
 
     now = datetime.now(timezone.utc)
@@ -548,6 +574,8 @@ def main():
             ap.error(f"ค่า --now ไม่ถูกต้อง: {args.now!r} (ต้องเป็น ISO 8601 เช่น 2026-12-03T00:00:00Z)")
 
     state_path = Path(args.state_dir) / "state.json"
+    if args.status:
+        sys.exit(print_status(state_path, now))
 
     webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     if not webhook and not args.dry_run:
@@ -901,6 +929,11 @@ def main():
         embeds.append(embed("remark", "⚠️ Remark: ไฟล์ state", state_problem,
                             footer="ระบบเริ่มนับใหม่ รอบนี้อาจไม่แจ้งเหตุที่เกิดก่อนหน้า — ไฟล์เดิมถูกเก็บไว้ที่ state.json.corrupt"))
         log("state_reset", "system", detail=state_problem)
+
+    # เก็บสรุปของรอบนี้ไว้ใน state เพื่อให้ --status อ่านได้โดยไม่ต้องเรียกเว็บ
+    # (แหล่งที่ไม่ได้ถูกเรียกในรอบนี้ เช่น UPenn ที่ดึงทุก 30 นาที คงค่าล่าสุดไว้)
+    state["last_run"] = {"at": iso(now),
+                         "readings": {**((state.get("last_run") or {}).get("readings") or {}), **readings}}
 
     if first_run:
         lines = "\n".join(f"• **{k}**: {v}" for k, v in readings.items())
