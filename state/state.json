@@ -110,8 +110,8 @@
   },
   "https://status.claude.com/incidents/fm226sc92blq": {
    "label": "Investigating",
-   "pub": "2026-12-02T03:56:57+00:00",
-   "title": "Degraded performance on claude.ai and platform.claude.com"
+   "pub": "2026-12-02T04:36:34+00:00",
+   "title": "Delays in the arrival of purchased Claude credits"
   },
   "https://status.claude.com/incidents/kw2lxj1th04c": {
    "label": "Resolved",
@@ -176,7 +176,7 @@
   "incident_id": null,
   "status": "Available",
   "title": "",
-  "updated": "2026-12-02T04:30:00+00:00",
+  "updated": "2026-12-02T04:40:00+00:00",
   "via": "JSON"
  },
  "ms_consumer": {
